@@ -34,7 +34,7 @@ jobs:
 #        run: task docs:check
 
   build-local:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
 
     steps:
       - name: Checkout source
@@ -109,7 +109,7 @@ jobs:
           retention-days: 1
 
   migrate-mysql:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
 
     needs:
       - build-local
@@ -156,7 +156,7 @@ jobs:
           chmod +x ./semaphore && ./semaphore migrate --config config.json
 
   migrate-mariadb:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
 
     needs:
       - build-local
@@ -203,7 +203,7 @@ jobs:
           chmod +x ./semaphore && ./semaphore migrate --config config.json
 
   migrate-postgres:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
 
     needs:
       - build-local
@@ -252,7 +252,7 @@ jobs:
           chmod +x ./semaphore && ./semaphore migrate --config config.json
 
   migrate-sqlite:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
 
     needs:
       - build-local
@@ -280,7 +280,7 @@ jobs:
           chmod +x ./semaphore && ./semaphore migrate --config config.json
 
   integrate-mysql:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
 
     needs:
       - migrate-mysql
@@ -367,7 +367,7 @@ jobs:
           task dredd:test
 
   integrate-mariadb:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
 
     needs:
       - migrate-mariadb
@@ -454,7 +454,7 @@ jobs:
           task dredd:test
 
   integrate-postgres:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
 
     needs:
       - migrate-postgres
@@ -540,7 +540,7 @@ jobs:
           task dredd:test
 
   integrate-sqlite:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
 
     needs:
       - migrate-sqlite
@@ -608,7 +608,7 @@ jobs:
           task dredd:test
 
   deploy-server:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     if: github.repository_owner == 'semaphoreui'
 
     needs:
@@ -667,7 +667,7 @@ jobs:
   # semaphorepro-module repository. Kept as a separate job so the community
   # and PRO builds run in parallel.
   deploy-server-pro:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     if: github.repository_owner == 'semaphoreui' && github.event_name == 'push'
 
     needs:
@@ -731,7 +731,7 @@ jobs:
           tags: ${{ steps.server.outputs.tags }}
 
   deploy-runner:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     if: github.repository_owner == 'semaphoreui'
 
     needs:
@@ -789,7 +789,7 @@ jobs:
   # semaphorepro-module repository. Kept as a separate job so the community
   # and PRO builds run in parallel.
   deploy-runner-pro:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     if: github.repository_owner == 'semaphoreui' && github.event_name == 'push'
 
     needs:
@@ -852,7 +852,7 @@ jobs:
           tags: ${{ steps.runner.outputs.tags }}
 
   deploy-job:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     if: github.repository_owner == 'semaphoreui'
 
     steps:
@@ -901,7 +901,7 @@ jobs:
           tags: ${{ steps.job.outputs.tags }}
 
   deploy-helper:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     if: github.repository_owner == 'semaphoreui'
 
     steps:
